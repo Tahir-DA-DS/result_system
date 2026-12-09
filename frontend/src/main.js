@@ -1,6 +1,7 @@
 // App start: styles, slow-server banner, offline support, router.
 import './styles/main.css';
 import { startRouter } from './router.js';
+import './school.js';
 
 const banner = document.getElementById('banner');
 addEventListener('api:slow', e => {

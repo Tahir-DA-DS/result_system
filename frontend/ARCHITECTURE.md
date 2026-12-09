@@ -68,4 +68,4 @@ frontend/
 | Suggested remark text | `lib/remarks.js` |
 
 ## Schools
-`src/school.js` holds the active school's settings, loaded from `GET /api/school` before the app starts. Marks, grades, behaviour items, colours, names, term fields and feature switches all come from it. `print/sheet.js` picks a template from `print/templates/`. `scripts/use-school.js` copies `schools/<id>/` assets into `public/` before dev and build.
+`src/school.js` holds the active school's settings and branding. The current build is configured for Bright Hills Academy; its logo, icons and manifest are copied from `schools/` into `public/` by `use-school.js` before dev and build. `print/sheet.js` picks the result-sheet template from the active settings.

@@ -17,8 +17,10 @@ function borderMarkup() {
   return `<svg class="bd" viewBox="0 0 ${W} ${H}" fill="none" stroke="${GREEN}" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round">${marks}</svg>`;
 }
 
-export function borderElement() {
+export function borderElement(color = GREEN) {
   const template = document.createElement('template');
   template.innerHTML = borderMarkup();   // numbers only, no user text
-  return template.content.firstChild;
+  const border = template.content.firstChild;
+  border.setAttribute('stroke', color);
+  return border;
 }

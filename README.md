@@ -161,11 +161,12 @@ Things to know about free hosting:
 ## Customising for your school
 | To change | Edit |
 |---|---|
-| School name, address, phone, motto, sheet wording | `frontend/src/print/sheet.js` |
+| School name, address, phone, motto, marks, grades and features | `frontend/src/school.js` |
+| Result-sheet wording and layout | `frontend/src/print/templates/brightHills.js` |
 | Logo and app icons | `frontend/public/logo.jpg`, `icon-192.png`, `icon-512.png` |
 | Border design | constants at the top of `frontend/src/print/border.js` |
 | Sheet look (colours, sizes) | `frontend/src/print/sheet.css` |
-| Grade scale | `backend/src/lib/constants.js` (used for the printed grades), plus `frontend/src/lib/grading.js` (live preview) and the scale table in `frontend/src/print/sheet.js` (printed legend). Change all three together. |
+| Grade scale | `backend/src/lib/constants.js` (official grading), `frontend/src/lib/grading.js` (live preview), and `frontend/src/school.js` (printed legend). Change all three together. |
 | Default subjects and class names | `backend/src/lib/constants.js` (or edit subjects per class in the app) |
 | Suggested principal remarks | `frontend/src/lib/remarks.js` |
 
