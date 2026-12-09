@@ -5,7 +5,7 @@ import { Classes, Results } from '../api/endpoints.js';
 import { readiness } from './approve/sheetReviews.js';
 import { buildSheet } from '../print/sheet.js';
 import { wrapForPreview, fitSheets } from '../print/preview.js';
-import { downloadSheets, downloadEach } from '../print/download.js';
+import { downloadSheets, downloadZip } from '../print/download.js';
 import { pupilFileName, uniqueNames } from '../lib/fileName.js';
 import { ensureSheetStyles } from '../print/styles.js';
 import { INKS, getInk, setInk } from '../lib/ink.js';
@@ -53,11 +53,11 @@ export async function render(root) {
       data.status.ready && [
         h('div', { class: 'print-actions' },
           button('Print', '', async () => print()),
-          button('Download file', 'ghost', () => downloadSheets(makeSheets(), `${data.class.name} results`)),
-          button('Download each pupil', 'ghost', async () => {
+          button('Download HTML', 'ghost', () => downloadSheets(makeSheets(), `${data.class.name} results`)),
+          button('Download class ZIP', 'ghost', async () => {
             const names = uniqueNames(pupils, data.class);
-            await downloadEach(pupils.map((p, i) => ({ name: names[i], title: `${p.name} ${data.class.name}`, sheet: sheetFor(p) })));
-            toast(`${pupils.length} files downloaded. If some are missing, allow multiple downloads in your browser and try again.`);
+            await downloadZip(pupils.map((p, i) => ({ name: names[i], title: `${p.name} ${data.class.name}`, sheet: sheetFor(p) })), `${data.class.name} results`);
+            toast(`Downloaded a ZIP with ${pupils.length} pupil result sheets.`);
           }),
           button('Save term averages', 'ghost', async () => {
             if (!confirm("Save this term's averages for this class? They will appear on later terms' sheets.")) return;

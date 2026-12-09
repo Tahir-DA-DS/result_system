@@ -4,6 +4,8 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { session } from '../src/state/session.js';
 import { findFlags } from '../src/lib/flags.js';
 import { missingFields, incompleteReports } from '../src/lib/reportCheck.js';
+import { unzipSync, strFromU8 } from 'fflate';
+import { createSheetsZip } from '../src/print/download.js';
 
 const classes = [
   { _id: 'c1', name: 'JSS 1', level: 'secondary', formTeacher: 'u1', subjects: [{ _id: 's1', name: 'Mathematics', teacher: 'u1' }, { _id: 's2', name: 'English Language', teacher: '' }] },
@@ -152,6 +154,20 @@ describe('extras', () => {
     expect(root.querySelectorAll('.sheet .draftmark').length).toBe(1);
     expect(root.querySelector('.sheet').textContent).toContain('DAVID STEVEN');
     expect([...root.querySelectorAll('button')].some(b => /print/i.test(b.textContent))).toBe(false);
+  });
+
+  describe('class ZIP export', () => {
+    it('creates a ZIP containing one standalone result sheet per pupil', () => {
+      const zip = createSheetsZip([
+        { name: 'David-Steven_JSS-1', title: 'David Steven JSS 1', sheet: { outerHTML: '<div class="sheet">DAVID STEVEN</div>' } },
+        { name: 'Mary-John_JSS-1', title: 'Mary John JSS 1', sheet: { outerHTML: '<div class="sheet">MARY JOHN</div>' } },
+      ], 'data:image/jpeg;base64,logo');
+      const files = unzipSync(zip);
+
+      expect(Object.keys(files).sort()).toEqual(['David-Steven_JSS-1.html', 'Mary-John_JSS-1.html']);
+      expect(strFromU8(files['David-Steven_JSS-1.html'])).toContain('DAVID STEVEN');
+      expect(strFromU8(files['Mary-John_JSS-1.html'])).toContain('MARY JOHN');
+    });
   });
   it('broadsheet: one column per subject plus totals, with subject statistics', async () => {
     const root = await mountScreen('mastersheet');

@@ -1,5 +1,6 @@
 // Standalone HTML result sheets (work offline; open and print or save as PDF): one file, or one separate file per pupil.
 import sheetCss from './sheet.css?inline';
+import { strToU8, zipSync } from 'fflate';
 
 async function logoDataUrl() {
   const blob = await (await fetch('/logo.jpg')).blob();
@@ -21,15 +22,21 @@ function save(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(link.href), 5000);
 }
 
+export function createSheetsZip(items, logo) {
+  const files = Object.fromEntries(items.map(item => [
+    `${item.name}.html`,
+    strToU8(pageHtml([item.sheet], item.title, logo)),
+  ]));
+  return zipSync(files, { level: 6 });
+}
+
 export async function downloadSheets(sheets, title, filename) {
   const html = pageHtml(sheets, title, await logoDataUrl());
   save(new Blob([html], { type: 'text/html' }), (filename || title.replace(/\W+/g, '-')) + '.html');
 }
 
-export async function downloadEach(items) {
-  const logo = await logoDataUrl();
-  for (const item of items) {
-    save(new Blob([pageHtml([item.sheet], item.title, logo)], { type: 'text/html' }), item.name + '.html');
-    await new Promise(resolve => setTimeout(resolve, 600));
-  }
+export async function downloadZip(items, title) {
+  const archive = createSheetsZip(items, await logoDataUrl());
+  const filename = title.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'class-results';
+  save(new Blob([archive], { type: 'application/zip' }), `${filename}.zip`);
 }
