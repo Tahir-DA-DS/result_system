@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+# copied from schools/<id>/ by scripts/use-school.js
+public/logo.jpg
+public/icon-192.png
+public/icon-512.png
+public/manifest.webmanifest
+public/brand.json

@@ -66,3 +66,6 @@ frontend/
 | Which columns a user sees on the broadsheet | backend `services/broadsheet.js` (canSee) |
 | Close term, archive or promotion screens | `views/term/*.js`, `views/archive.js`; the logic is in the backend `services/termClose.js` |
 | Suggested remark text | `lib/remarks.js` |
+
+## Schools
+`src/school.js` holds the active school's settings, loaded from `GET /api/school` before the app starts. Marks, grades, behaviour items, colours, names, term fields and feature switches all come from it. `print/sheet.js` picks a template from `print/templates/`. `scripts/use-school.js` copies `schools/<id>/` assets into `public/` before dev and build.
