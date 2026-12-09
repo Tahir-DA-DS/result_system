@@ -140,6 +140,8 @@ describe('term close, archive and promotion', () => {
     expect(root.textContent).toContain('First Term 2025/2026');
     expect(root.querySelectorAll('.sheet').length).toBe(1);
     expect(root.querySelector('.sheet').textContent).toContain('DAVID STEVEN');
+    expect(root.querySelector('.sheet').textContent).toContain('+2348103668136, +2347013303424');
+    expect(root.querySelector('.sheet').textContent).toContain('academybrighthills@gmail.com');
   });
 });
 
